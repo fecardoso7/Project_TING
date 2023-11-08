@@ -26,8 +26,22 @@ def process(path_file, instance):
 
 
 def remove(instance):
-    """Aqui irá sua implementação"""
+    if not len(instance):
+        # Check if the queue is empty
+        print("Não há elementos", file=sys.stdout)
+    else:
+        # Remove the first element from the queue
+        file = instance.dequeue()
+        data = file["nome_do_arquivo"]
+        print(f"Arquivo {data} removido com sucesso", file=sys.stdout)
 
 
 def file_metadata(instance, position):
-    """Aqui irá sua implementação"""
+    # Check if the queue is empty
+    try:
+        # Search for the file in the queue
+        file = instance.search(position)
+        print(file, file=sys.stdout)
+    except IndexError:
+        # If the file is not found, print an error message
+        sys.stderr.write("Posição inválida")
